@@ -6,9 +6,9 @@
   <title>Dxnzz Store — Gorras Exclusivas</title>
   <meta name="description" content="Dxnzz Store — Gorras exclusivas en negro y dorado. Compra directa con pago en línea y atención personalizada." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://dxnzzventas.github.io/" />
+  <link rel="canonical" href="https://dxnzzventas.github.io/Dxnzz-Store/" />
   <link rel="icon" type="image/png" href="Logo.png" />
-    <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -19,8 +19,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Dxnzz Store — Gorras Exclusivas" />
   <meta property="og:description" content="Compra directa con pago en línea y atención personalizada." />
-  <meta property="og:image" content="https://dxnzzventas.github.io/Logo.png" />
-  <meta property="og:url" content="https://dxnzzventas.github.io/" />
+  <meta property="og:image" content="https://dxnzzventas.github.io/Dxnzz-Store/Logo.png" />
+  <meta property="og:url" content="https://dxnzzventas.github.io/Dxnzz-Store/" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,12 +115,10 @@
       </a>
 
       <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-        <!-- Botón visible cuando NO hay sesión iniciada -->
         <button id="btn-login-open" onclick="openAuthModal('login')" class="text-[11px] sm:text-xs text-neutral-400 hover:text-white border border-white/10 hover:border-white/25 px-2.5 sm:px-3 py-1.5 rounded transition">
           Iniciar sesión
         </button>
 
-        <!-- Estado cuando un usuario estándar (NO dueño) inició sesión -->
         <div id="user-header-controls" class="hidden flex items-center gap-1.5 sm:gap-2">
           <span id="user-display-badge" class="hidden sm:inline-block text-[11px] text-neutral-300 bg-[#0A0A0A] border border-white/10 px-2.5 py-1 rounded truncate max-w-[160px]"></span>
           <button onclick="logoutUser()" class="text-[11px] sm:text-xs text-neutral-400 hover:text-white border border-white/10 px-2 sm:px-2.5 py-1.5 rounded transition" title="Cerrar sesión">
@@ -128,7 +126,6 @@
           </button>
         </div>
 
-        <!-- Controles visibles SOLO cuando el dueño inició sesión -->
         <div id="owner-header-controls" class="hidden flex items-center gap-1.5 sm:gap-2">
           <button onclick="openOwnerPanel('products')" class="relative text-[11px] sm:text-xs bg-black border border-gold text-gold hover:bg-gold hover:text-black px-2 sm:px-3 py-1.5 rounded font-medium transition flex items-center gap-1">
             <span>Panel</span>
@@ -139,7 +136,6 @@
           </button>
         </div>
 
-        <!-- Carrito -->
         <button onclick="openCartModal()" class="relative bg-white text-black hover:bg-gold hover:text-black px-2.5 sm:px-3.5 py-1.5 rounded text-[11px] sm:text-xs font-semibold tracking-wide transition flex items-center gap-1.5">
           <span>Bolsa</span>
           <span id="cart-count" class="bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
@@ -215,11 +211,43 @@
       </div>
       <div class="flex items-center gap-4">
         <a id="footer-wa-contact" href="#" target="_blank" class="hover:text-gold transition">Contacto WhatsApp</a>
-          <a href="privacidad.html" class="hover:text-gold transition">Privacidad</a>
+        <a href="privacidad.html" class="hover:text-gold transition">Privacidad</a>
         <button id="footer-login-link" onclick="openAuthModal('login')" class="hover:text-white transition">Iniciar sesión</button>
       </div>
     </div>
   </footer>
+
+  <!-- MODAL: Vista Completa de Galería de Producto -->
+  <div id="product-gallery-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#080808] border border-gold rounded-lg max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 id="modal-gal-title" class="text-sm font-semibold text-white">Gorra</h3>
+          <p id="modal-gal-price" class="text-xs text-gold font-semibold mt-0.5">$0 MXN</p>
+        </div>
+        <button onclick="closeProductGalleryModal()" class="text-neutral-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+
+      <div class="relative aspect-square bg-black rounded-lg overflow-hidden border border-white/10">
+        <img id="modal-gal-main-img" src="" alt="Vista de gorra" class="w-full h-full object-cover" />
+        <button id="modal-gal-prev" onclick="stepModalGallery(-1)" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/20 text-white hover:border-gold hover:text-gold flex items-center justify-center text-sm">‹</button>
+        <button id="modal-gal-next" onclick="stepModalGallery(1)" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/20 text-white hover:border-gold hover:text-gold flex items-center justify-center text-sm">›</button>
+      </div>
+
+      <div id="modal-gal-thumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+      <p id="modal-gal-desc" class="text-xs text-neutral-300 leading-relaxed font-light"></p>
+
+      <div class="flex items-center gap-2.5 pt-1">
+        <button id="modal-gal-buy-btn" class="flex-1 bg-gold hover:bg-gold-light text-black font-semibold text-xs uppercase tracking-wider py-2.5 rounded transition">
+          Comprar
+        </button>
+        <button id="modal-gal-add-btn" class="flex-1 bg-white hover:bg-neutral-200 text-black font-semibold text-xs uppercase tracking-wider py-2.5 rounded transition">
+          Agregar a Bolsa
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: Iniciar Sesión / Crear Cuenta -->
   <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
@@ -312,12 +340,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-[11px] text-neutral-400 mb-1">Nombre de la Gorra *</label>
-              <input id="prod-name" type="text" required placeholder="Ej. Dxnzz Black Gold Edition" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
+              <input id="prod-name" type="text" required placeholder="Ej. Gorra Ranch Corral clásico" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] text-neutral-400 mb-1">Precio (MXN) *</label>
-                <input id="prod-price" type="number" min="1" step="1" required placeholder="650" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
+                <input id="prod-price" type="number" min="1" step="1" required placeholder="949" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
               </div>
               <div>
                 <label class="block text-[11px] text-neutral-400 mb-1">Stock disponible *</label>
@@ -328,23 +356,34 @@
 
           <div>
             <label class="block text-[11px] text-neutral-400 mb-1">Descripción breve</label>
-            <input id="prod-desc" type="text" placeholder="Ej. Acabado negro mate con bordado dorado metálico." class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
+            <input id="prod-desc" type="text" placeholder="Ej. Gorra Original Ranch Corral — Negra Gamuza y Piel..." class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div>
+            <label class="block text-[11px] text-neutral-400 mb-1">Enlace de Pago Directo de esta Gorra (Mercado Pago / Stripe con su monto exacto)</label>
+            <input id="prod-pay-link" type="url" placeholder="https://mpago.la/... (opcional, si se deja vacío usa el enlace general)" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
             <div>
-              <label class="block text-[11px] text-neutral-400 mb-1">Subir Foto desde tu dispositivo *</label>
-              <input id="prod-image-file" type="file" accept="image/*" onchange="previewUploadedImage(event)" class="w-full text-xs text-neutral-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-gold file:text-xs file:bg-black file:text-gold hover:file:bg-gold hover:file:text-black cursor-pointer" />
+              <label class="block text-[11px] text-neutral-400 mb-1">Subir Fotos desde tu dispositivo (puedes elegir varias) *</label>
+              <input id="prod-image-file" type="file" accept="image/*" multiple onchange="previewUploadedImages(event)" class="w-full text-xs text-neutral-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-gold file:text-xs file:bg-black file:text-gold hover:file:bg-gold hover:file:text-black cursor-pointer" />
             </div>
             <div>
-              <label class="block text-[11px] text-neutral-400 mb-1">O pegar enlace de imagen (opcional)</label>
-              <input id="prod-image-url" type="url" placeholder="https://..." oninput="previewUrlImage(this.value)" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
+              <label class="block text-[11px] text-neutral-400 mb-1">O agregar enlace de otra foto</label>
+              <div class="flex gap-2">
+                <input id="prod-image-url" type="url" placeholder="https://..." class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
+                <button type="button" onclick="addUrlImageToGallery()" class="px-3 py-2 border border-gold text-gold hover:bg-gold hover:text-black rounded text-xs font-medium shrink-0 transition">+ Foto</button>
+              </div>
             </div>
           </div>
 
-          <div id="image-preview-wrapper" class="hidden flex items-center gap-3 pt-1">
-            <img id="image-preview" src="" alt="Vista previa" class="w-16 h-16 object-cover rounded border border-gold bg-black" />
-            <span class="text-[11px] text-neutral-400">Vista previa optimizada</span>
+          <div id="image-preview-wrapper" class="hidden space-y-2 pt-1">
+            <div class="flex items-center justify-between">
+              <span id="image-preview-count" class="text-[11px] text-gold">0 fotos cargadas (la primera será la portada)</span>
+              <button type="button" onclick="clearUploadedImages()" class="text-[11px] text-neutral-400 hover:text-red-400">Quitar todas</button>
+            </div>
+            <div id="image-preview-list" class="flex flex-wrap gap-2.5"></div>
           </div>
 
           <button id="save-product-btn" type="submit" class="bg-gold hover:bg-gold-light text-black font-semibold text-xs uppercase tracking-widest px-5 py-2.5 rounded transition">
@@ -371,13 +410,13 @@
       <div id="owner-tab-settings" class="hidden space-y-6">
         <form onsubmit="saveOwnerSettings(event)" class="space-y-5">
           <div class="bg-black border border-white/10 rounded-lg p-4 space-y-4">
-            <h4 class="text-xs uppercase tracking-widest text-gold font-semibold">Notificaciones WhatsApp y Cobro con Tarjeta</h4>
+            <h4 class="text-xs uppercase tracking-widest text-gold font-semibold">Notificaciones WhatsApp y Cobro General</h4>
             <div>
               <label class="block text-[11px] text-neutral-400 mb-1">Tu Número de WhatsApp (con código de país, ej. 5213312345678)</label>
               <input id="set-wa-number" type="tel" placeholder="5213312345678" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] text-neutral-400 mb-1">Enlace de Pago con Tarjeta (Mercado Pago / Stripe)</label>
+              <label class="block text-[11px] text-neutral-400 mb-1">Enlace General de Pago con Tarjeta (Mercado Pago / Stripe)</label>
               <input id="set-payment-link" type="url" placeholder="https://link.mercadopago.com.mx/tu-enlace" class="w-full bg-[#0A0A0A] border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
             </div>
           </div>
@@ -482,7 +521,7 @@
         </div>
         <div>
           <label class="block text-[11px] text-neutral-400 mb-1">Gorra adquirida *</label>
-          <input id="rev-product" type="text" required placeholder="Ej. Dxnzz Black Edition" class="w-full bg-black border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
+          <input id="rev-product" type="text" required placeholder="Ej. Gorra Ranch Corral clásico" class="w-full bg-black border border-white/15 focus:border-gold rounded px-3 py-2 text-xs text-white outline-none" />
         </div>
         <div>
           <label class="block text-[11px] text-neutral-400 mb-1">Tu comentario *</label>
@@ -515,7 +554,6 @@
       db = firebase.database();
     }
 
-    // Credenciales exclusivas del propietario del panel
     const OWNER_EMAIL = 'dxnzzventas@gmail.com';
     const OWNER_PASS = 'Alvarez0707';
 
@@ -548,9 +586,36 @@
     );
 
     let cart = [];
-    let uploadedBase64Image = '';
+    let uploadedGalleryImages = [];
+    let cardImageIndices = {};
+    let modalGalleryState = { productId: null, images: [], index: 0 };
     let selectedReviewRating = 5;
     let initialOrdersLoaded = false;
+
+    function getProductImages(prod) {
+      if (Array.isArray(prod.images) && prod.images.length > 0) return prod.images;
+      if (prod.image) return [prod.image];
+      return [];
+    }
+
+    function buildPaymentUrlForAmount(product, qty = 1) {
+      const totalAmount = Number(product.price) * qty;
+      if (qty === 1 && product.payLink && product.payLink.startsWith('http')) {
+        return product.payLink;
+      }
+      const baseLink = (product.payLink && product.payLink.startsWith('http'))
+        ? product.payLink
+        : (settings.paymentLink || '');
+      if (!baseLink || !baseLink.startsWith('http')) return '';
+      try {
+        const url = new URL(baseLink);
+        url.searchParams.set('amount', totalAmount);
+        url.searchParams.set('item', `${qty}x ${product.name}`);
+        return url.toString();
+      } catch (e) {
+        return baseLink;
+      }
+    }
 
     // Inicialización y escucha en tiempo real
     document.addEventListener('DOMContentLoaded', () => {
@@ -791,46 +856,91 @@
       activeBtn.classList.add('border-gold', 'bg-gold', 'text-black', 'font-semibold');
     }
 
-    // Comprimir foto automáticamente para subida rápida
-    function previewUploadedImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxSize = 900;
-          let width = img.width;
-          let height = img.height;
-          if (width > maxSize || height > maxSize) {
-            if (width > height) {
-              height = Math.round((height * maxSize) / width);
-              width = maxSize;
-            } else {
-              width = Math.round((width * maxSize) / height);
-              height = maxSize;
+    // Gestión de Múltiples Fotos
+    function compressFileToBase64(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const maxSize = 850;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
             }
-          }
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          uploadedBase64Image = canvas.toDataURL('image/jpeg', 0.82);
-          document.getElementById('image-preview').src = uploadedBase64Image;
-          document.getElementById('image-preview-wrapper').classList.remove('hidden');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = e.target.result;
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
     }
 
-    function previewUrlImage(url) {
-      if (url && url.startsWith('http')) {
-        uploadedBase64Image = url;
-        document.getElementById('image-preview').src = url;
-        document.getElementById('image-preview-wrapper').classList.remove('hidden');
+    async function previewUploadedImages(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+      for (const file of files) {
+        const base64 = await compressFileToBase64(file);
+        uploadedGalleryImages.push(base64);
       }
+      event.target.value = '';
+      renderUploadedImagesPreview();
+    }
+
+    function addUrlImageToGallery() {
+      const urlInput = document.getElementById('prod-image-url');
+      const url = urlInput.value.trim();
+      if (!url || !url.startsWith('http')) {
+        alert('Ingresa un enlace de imagen válido que empiece con https://');
+        return;
+      }
+      uploadedGalleryImages.push(url);
+      urlInput.value = '';
+      renderUploadedImagesPreview();
+    }
+
+    function removeUploadedImage(index) {
+      uploadedGalleryImages.splice(index, 1);
+      renderUploadedImagesPreview();
+    }
+
+    function clearUploadedImages() {
+      uploadedGalleryImages = [];
+      renderUploadedImagesPreview();
+    }
+
+    function renderUploadedImagesPreview() {
+      const wrapper = document.getElementById('image-preview-wrapper');
+      const list = document.getElementById('image-preview-list');
+      const countEl = document.getElementById('image-preview-count');
+
+      if (uploadedGalleryImages.length === 0) {
+        wrapper.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      countEl.textContent = `${uploadedGalleryImages.length} ${uploadedGalleryImages.length === 1 ? 'foto cargada (portada)' : 'fotos cargadas (la 1ra es la portada)'}`;
+      list.innerHTML = uploadedGalleryImages.map((src, idx) => `
+        <div class="relative w-16 h-16 rounded border ${idx === 0 ? 'border-gold' : 'border-white/20'} overflow-hidden bg-black group">
+          <img src="${src}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-0 left-0 bg-black/80 text-[9px] text-gold px-1">${idx === 0 ? 'Portada' : idx + 1}</span>
+          <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-0.5 right-0.5 bg-black/85 text-white hover:text-red-400 text-[10px] w-4 h-4 rounded-full flex items-center justify-center">✕</button>
+        </div>
+      `).join('');
     }
 
     async function saveProduct(e) {
@@ -842,11 +952,15 @@
       const price = parseFloat(document.getElementById('prod-price').value);
       const stock = parseInt(document.getElementById('prod-stock').value, 10);
       const desc = document.getElementById('prod-desc').value.trim();
+      const payLink = document.getElementById('prod-pay-link').value.trim();
       const urlInput = document.getElementById('prod-image-url').value.trim();
-      const finalImage = uploadedBase64Image || urlInput;
 
-      if (!finalImage) {
-        alert('Por favor sube una foto o ingresa un enlace de imagen para la gorra.');
+      if (urlInput && urlInput.startsWith('http')) {
+        uploadedGalleryImages.push(urlInput);
+      }
+
+      if (uploadedGalleryImages.length === 0) {
+        alert('Por favor sube al menos una foto de la gorra.');
         return;
       }
 
@@ -854,25 +968,29 @@
       saveBtn.disabled = true;
       saveBtn.textContent = 'Publicando...';
 
+      const productPayload = {
+        id: editId || ('cap_' + Date.now()),
+        name,
+        price,
+        stock,
+        desc,
+        payLink,
+        image: uploadedGalleryImages[0],
+        images: [...uploadedGalleryImages],
+        createdAt: Date.now()
+      };
+
       try {
         if (db) {
-          const id = editId || ('cap_' + Date.now());
-          const existing = products.find(p => p.id === id);
-          await db.ref(`products/${id}`).set({
-            id,
-            name,
-            price,
-            stock,
-            desc,
-            image: finalImage,
-            createdAt: existing ? existing.createdAt : Date.now()
-          });
+          const existing = products.find(p => p.id === productPayload.id);
+          if (existing && existing.createdAt) productPayload.createdAt = existing.createdAt;
+          await db.ref(`products/${productPayload.id}`).set(productPayload);
         } else {
           if (editId) {
             const idx = products.findIndex(p => p.id === editId);
-            if (idx !== -1) products[idx] = { ...products[idx], name, price, stock, desc, image: finalImage };
+            if (idx !== -1) products[idx] = { ...products[idx], ...productPayload };
           } else {
-            products.unshift({ id: 'cap_' + Date.now(), name, price, stock, desc, image: finalImage, createdAt: Date.now() });
+            products.unshift(productPayload);
           }
           localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
           renderProducts();
@@ -893,10 +1011,10 @@
       document.getElementById('prod-price').value = prod.price;
       document.getElementById('prod-stock').value = prod.stock;
       document.getElementById('prod-desc').value = prod.desc || '';
-      document.getElementById('prod-image-url').value = prod.image.startsWith('http') ? prod.image : '';
-      uploadedBase64Image = prod.image;
-      document.getElementById('image-preview').src = prod.image;
-      document.getElementById('image-preview-wrapper').classList.remove('hidden');
+      document.getElementById('prod-pay-link').value = prod.payLink || '';
+      document.getElementById('prod-image-url').value = '';
+      uploadedGalleryImages = [...getProductImages(prod)];
+      renderUploadedImagesPreview();
       document.getElementById('product-form-title').textContent = 'Editar Gorra';
       document.getElementById('cancel-edit-btn').classList.remove('hidden');
     }
@@ -919,10 +1037,11 @@
       document.getElementById('prod-price').value = '';
       document.getElementById('prod-stock').value = '10';
       document.getElementById('prod-desc').value = '';
+      document.getElementById('prod-pay-link').value = '';
       document.getElementById('prod-image-file').value = '';
       document.getElementById('prod-image-url').value = '';
-      uploadedBase64Image = '';
-      document.getElementById('image-preview-wrapper').classList.add('hidden');
+      uploadedGalleryImages = [];
+      renderUploadedImagesPreview();
       document.getElementById('product-form-title').textContent = 'Agregar Nueva Gorra';
       document.getElementById('cancel-edit-btn').classList.add('hidden');
     }
@@ -933,21 +1052,113 @@
         container.innerHTML = `<p class="text-xs text-neutral-500 py-4 text-center border border-white/5 rounded">No tienes gorras publicadas todavía.</p>`;
         return;
       }
-      container.innerHTML = products.map(p => `
-        <div class="flex items-center justify-between gap-3 bg-black border border-white/10 p-3 rounded">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${p.image}" alt="${p.name}" class="w-12 h-12 object-cover rounded border border-white/10 shrink-0" />
-            <div class="min-w-0">
-              <p class="text-xs font-medium text-white truncate">${p.name}</p>
-              <p class="text-[11px] text-gold">$${Number(p.price).toLocaleString('es-MX')} MXN · Stock: ${p.stock}</p>
+      container.innerHTML = products.map(p => {
+        const imgs = getProductImages(p);
+        return `
+          <div class="flex items-center justify-between gap-3 bg-black border border-white/10 p-3 rounded">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${imgs[0] || ''}" alt="${p.name}" class="w-12 h-12 object-cover rounded border border-white/10 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-white truncate">${p.name}</p>
+                <p class="text-[11px] text-gold">$${Number(p.price).toLocaleString('es-MX')} MXN · Stock: ${p.stock} · ${imgs.length} ${imgs.length === 1 ? 'foto' : 'fotos'}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="editProduct('${p.id}')" class="text-[11px] border border-white/15 hover:border-gold text-neutral-300 hover:text-gold px-2.5 py-1 rounded transition">Editar</button>
+              <button onclick="deleteProduct('${p.id}')" class="text-[11px] border border-white/15 hover:border-red-500 text-neutral-400 hover:text-red-400 px-2.5 py-1 rounded transition">Eliminar</button>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="editProduct('${p.id}')" class="text-[11px] border border-white/15 hover:border-gold text-neutral-300 hover:text-gold px-2.5 py-1 rounded transition">Editar</button>
-            <button onclick="deleteProduct('${p.id}')" class="text-[11px] border border-white/15 hover:border-red-500 text-neutral-400 hover:text-red-400 px-2.5 py-1 rounded transition">Eliminar</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    // Navegación de Galería en Tarjeta y Modal
+    function changeCardImage(productId, delta, event) {
+      if (event) event.stopPropagation();
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const imgs = getProductImages(prod);
+      if (imgs.length <= 1) return;
+      const current = cardImageIndices[productId] || 0;
+      const next = (current + delta + imgs.length) % imgs.length;
+      cardImageIndices[productId] = next;
+      const imgEl = document.getElementById(`card-img-${productId}`);
+      if (imgEl) imgEl.src = imgs[next];
+      imgs.forEach((_, idx) => {
+        const dot = document.getElementById(`card-dot-${productId}-${idx}`);
+        if (dot) {
+          dot.className = idx === next
+            ? 'w-2 h-2 rounded-full bg-gold transition'
+            : 'w-1.5 h-1.5 rounded-full bg-white/40 transition';
+        }
+      });
+    }
+
+    function openProductGalleryModal(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const imgs = getProductImages(prod);
+      const startIndex = cardImageIndices[productId] || 0;
+      modalGalleryState = { productId, images: imgs, index: startIndex };
+
+      document.getElementById('modal-gal-title').textContent = prod.name;
+      document.getElementById('modal-gal-price').textContent = `$${Number(prod.price).toLocaleString('es-MX')} MXN`;
+      document.getElementById('modal-gal-desc').textContent = prod.desc || '';
+
+      const buyBtn = document.getElementById('modal-gal-buy-btn');
+      const addBtn = document.getElementById('modal-gal-add-btn');
+      if (prod.stock > 0) {
+        buyBtn.disabled = false;
+        addBtn.disabled = false;
+        buyBtn.textContent = `Comprar · $${Number(prod.price).toLocaleString('es-MX')}`;
+        buyBtn.onclick = () => { closeProductGalleryModal(); buyNowDirect(prod.id); };
+        addBtn.onclick = () => { closeProductGalleryModal(); addToCart(prod.id); };
+      } else {
+        buyBtn.disabled = true;
+        addBtn.disabled = true;
+        buyBtn.textContent = 'Agotado';
+      }
+
+      updateModalGalleryView();
+      document.getElementById('product-gallery-modal').classList.remove('hidden');
+    }
+
+    function closeProductGalleryModal() {
+      document.getElementById('product-gallery-modal').classList.add('hidden');
+    }
+
+    function stepModalGallery(delta) {
+      const len = modalGalleryState.images.length;
+      if (len <= 1) return;
+      modalGalleryState.index = (modalGalleryState.index + delta + len) % len;
+      updateModalGalleryView();
+    }
+
+    function selectModalGalleryIndex(idx) {
+      modalGalleryState.index = idx;
+      updateModalGalleryView();
+    }
+
+    function updateModalGalleryView() {
+      const { images, index } = modalGalleryState;
+      document.getElementById('modal-gal-main-img').src = images[index] || '';
+      const prevBtn = document.getElementById('modal-gal-prev');
+      const nextBtn = document.getElementById('modal-gal-next');
+      const thumbs = document.getElementById('modal-gal-thumbs');
+
+      if (images.length > 1) {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        thumbs.innerHTML = images.map((src, i) => `
+          <button type="button" onclick="selectModalGalleryIndex(${i})" class="w-14 h-14 rounded overflow-hidden border shrink-0 ${i === index ? 'border-gold' : 'border-white/15 opacity-60 hover:opacity-100'} transition">
+            <img src="${src}" alt="Ángulo ${i + 1}" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      } else {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbs.innerHTML = '';
+      }
     }
 
     // Renderizado Catálogo Público
@@ -965,51 +1176,107 @@
       }
 
       emptyState.classList.add('hidden');
-      grid.innerHTML = products.map(p => `
-        <article class="bg-[#070707] border border-white/10 hover:border-gold rounded-lg overflow-hidden flex flex-col justify-between transition group">
-          <div>
-            <div class="relative aspect-square bg-black overflow-hidden">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              <span class="absolute top-3 right-3 bg-black/85 border border-white/15 text-[10px] text-neutral-300 px-2.5 py-1 rounded">
-                ${p.stock > 0 ? `Disponibles: ${p.stock}` : 'Agotado'}
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-sm font-semibold text-white tracking-wide">${p.name}</h3>
-              ${p.desc ? `<p class="text-xs text-neutral-400 mt-1.5 line-clamp-2 font-light">${p.desc}</p>` : ''}
-            </div>
-          </div>
-          <div class="px-5 pb-5 pt-3 border-t border-white/5 flex items-center justify-between">
+      grid.innerHTML = products.map(p => {
+        const imgs = getProductImages(p);
+        const currentIdx = Math.min(cardImageIndices[p.id] || 0, Math.max(0, imgs.length - 1));
+        const hasMultiple = imgs.length > 1;
+
+        return `
+          <article class="bg-[#070707] border border-white/10 hover:border-gold rounded-lg overflow-hidden flex flex-col justify-between transition group">
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-neutral-500 block">Precio</span>
-              <span class="text-base font-semibold text-gold">$${Number(p.price).toLocaleString('es-MX')} <span class="text-[10px] text-neutral-400 font-normal">MXN</span></span>
+              <div onclick="openProductGalleryModal('${p.id}')" class="relative aspect-square bg-black overflow-hidden cursor-pointer">
+                <img id="card-img-${p.id}" src="${imgs[currentIdx] || ''}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 right-3 bg-black/85 border border-white/15 text-[10px] text-neutral-300 px-2.5 py-1 rounded">
+                  ${p.stock > 0 ? `Disponibles: ${p.stock}` : 'Agotado'}
+                </span>
+                ${hasMultiple ? `
+                  <button type="button" onclick="changeCardImage('${p.id}', -1, event)" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/80 border border-white/20 text-white hover:border-gold hover:text-gold flex items-center justify-center text-sm">‹</button>
+                  <button type="button" onclick="changeCardImage('${p.id}', 1, event)" aria-label="Siguiente foto" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/80 border border-white/20 text-white hover:border-gold hover:text-gold flex items-center justify-center text-sm">›</button>
+                  <div class="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5">
+                    ${imgs.map((_, idx) => `<span id="card-dot-${p.id}-${idx}" class="${idx === currentIdx ? 'w-2 h-2 rounded-full bg-gold' : 'w-1.5 h-1.5 rounded-full bg-white/40'} transition"></span>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+              <div class="p-5">
+                <h3 onclick="openProductGalleryModal('${p.id}')" class="text-sm font-semibold text-white tracking-wide cursor-pointer hover:text-gold transition">${p.name}</h3>
+                ${p.desc ? `<p class="text-xs text-neutral-400 mt-1.5 line-clamp-2 font-light">${p.desc}</p>` : ''}
+              </div>
             </div>
-            <button
-              onclick="addToCart('${p.id}')"
-              ${p.stock <= 0 ? 'disabled' : ''}
-              class="text-xs uppercase tracking-wider px-4 py-2 rounded font-medium transition ${
-                p.stock > 0
-                  ? 'bg-white text-black hover:bg-gold hover:text-black'
-                  : 'bg-neutral-900 text-neutral-600 cursor-not-allowed'
-              }"
-            >
-              ${p.stock > 0 ? 'Agregar' : 'Agotado'}
-            </button>
-          </div>
-        </article>
-      `).join('');
+            <div class="px-5 pb-5 pt-3 border-t border-white/5 flex items-center justify-between gap-2">
+              <div class="shrink-0">
+                <span class="text-[10px] uppercase tracking-wider text-neutral-500 block">Precio</span>
+                <span class="text-base font-semibold text-gold">$${Number(p.price).toLocaleString('es-MX')} <span class="text-[10px] text-neutral-400 font-normal">MXN</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="addToCart('${p.id}')"
+                  ${p.stock <= 0 ? 'disabled' : ''}
+                  class="text-[11px] uppercase tracking-wider px-3 py-2 rounded font-medium border transition ${
+                    p.stock > 0
+                      ? 'border-white/20 text-white hover:border-gold hover:text-gold'
+                      : 'border-neutral-800 text-neutral-600 cursor-not-allowed'
+                  }"
+                >
+                  Agregar
+                </button>
+                <button
+                  onclick="buyNowDirect('${p.id}')"
+                  ${p.stock <= 0 ? 'disabled' : ''}
+                  class="text-[11px] uppercase tracking-wider px-3.5 py-2 rounded font-semibold transition ${
+                    p.stock > 0
+                      ? 'bg-gold text-black hover:bg-gold-light'
+                      : 'bg-neutral-900 text-neutral-600 cursor-not-allowed'
+                  }"
+                >
+                  ${p.stock > 0 ? 'Comprar' : 'Agotado'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    // Carrito y Pedidos
+    // Compra Directa y Carrito
+    function buyNowDirect(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product || product.stock <= 0) return;
+
+      const imgs = getProductImages(product);
+      cart = [{
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        payLink: product.payLink || '',
+        image: imgs[0] || '',
+        qty: 1
+      }];
+      renderCart();
+
+      const directUrl = buildPaymentUrlForAmount(product, 1);
+      if (directUrl && directUrl.startsWith('http') && directUrl !== 'https://link.mercadopago.com.mx/') {
+        window.open(directUrl, '_blank', 'noopener');
+      }
+      openCartModal();
+    }
+
     function addToCart(productId) {
       const product = products.find(p => p.id === productId);
       if (!product || product.stock <= 0) return;
 
+      const imgs = getProductImages(product);
       const existing = cart.find(item => item.id === productId);
       if (existing) {
         if (existing.qty < product.stock) existing.qty += 1;
       } else {
-        cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          payLink: product.payLink || '',
+          image: imgs[0] || '',
+          qty: 1
+        });
       }
       renderCart();
       openCartModal();
@@ -1096,6 +1363,20 @@
       const itemsSummary = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
       const orderId = 'PED-' + Math.floor(1000 + Math.random() * 9000);
 
+      // Resolver enlace exacto para el cobro
+      let resolvedPayUrl = settings.paymentLink || '#';
+      if (cart.length === 1) {
+        const singleUrl = buildPaymentUrlForAmount(cart[0], cart[0].qty);
+        if (singleUrl) resolvedPayUrl = singleUrl;
+      } else if (settings.paymentLink && settings.paymentLink.startsWith('http')) {
+        try {
+          const u = new URL(settings.paymentLink);
+          u.searchParams.set('amount', totalAmount);
+          u.searchParams.set('item', itemsSummary);
+          resolvedPayUrl = u.toString();
+        } catch (e) {}
+      }
+
       const newOrder = {
         id: orderId,
         customerName: name,
@@ -1145,17 +1426,18 @@
       const successDesc = document.getElementById('order-success-desc');
       const isTransferOrDeposit = paymentMethod.toLowerCase().includes('transferencia');
 
-      payCardBtn.href = settings.paymentLink || '#';
+      payCardBtn.href = resolvedPayUrl;
+      payCardBtn.textContent = `Pagar $${totalAmount.toLocaleString('es-MX')} MXN en Línea`;
       sendWaBtn.href = ownerWaUrl;
 
       if (isTransferOrDeposit) {
         payCardBtn.classList.add('hidden');
         sendWaBtn.className = 'block w-full text-center bg-gold hover:bg-gold-light text-black font-semibold text-xs uppercase tracking-wider py-2.5 rounded transition';
-        successDesc.textContent = 'Tu pedido quedó registrado. Envíanos un mensaje por WhatsApp para compartirte los datos de transferencia o depósito y confirmar tu envío.';
+        successDesc.textContent = `Tu pedido por $${totalAmount.toLocaleString('es-MX')} MXN quedó registrado. Envíanos un mensaje por WhatsApp para compartirte los datos de transferencia o depósito y confirmar tu envío.`;
       } else {
         payCardBtn.classList.remove('hidden');
         sendWaBtn.className = 'block w-full text-center border border-white/20 hover:border-gold text-white text-xs font-medium py-2.5 rounded transition';
-        successDesc.textContent = 'Tu pedido quedó registrado. Completa el pago con tarjeta o envía el comprobante directo por WhatsApp para confirmar tu envío.';
+        successDesc.textContent = `Tu pedido por $${totalAmount.toLocaleString('es-MX')} MXN quedó registrado. Completa el pago con tarjeta o envía el comprobante directo por WhatsApp para confirmar tu envío.`;
       }
 
       cart = [];
@@ -1372,7 +1654,7 @@
       `).join('');
     }
   </script>
-    <script>
+  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
