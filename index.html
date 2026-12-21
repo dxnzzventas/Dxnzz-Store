@@ -106,6 +106,7 @@
         <img
           src="Logo.png"
           alt="DS Monogram"
+          decoding="async"
           class="brand-logo-img h-10 sm:h-12 w-auto object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
         />
         <div>
@@ -229,7 +230,7 @@
       </div>
 
       <div class="relative aspect-square bg-black rounded-lg overflow-hidden border border-white/10">
-        <img id="modal-gal-main-img" src="" alt="Vista de gorra" class="w-full h-full object-cover" />
+        <img id="modal-gal-main-img" src="" alt="Vista de gorra" decoding="async" class="w-full h-full object-cover" />
         <button id="modal-gal-prev" onclick="stepModalGallery(-1)" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/20 text-white hover:border-gold hover:text-gold flex items-center justify-center text-sm">‹</button>
         <button id="modal-gal-next" onclick="stepModalGallery(1)" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/20 text-white hover:border-gold hover:text-gold flex items-center justify-center text-sm">›</button>
       </div>
@@ -949,7 +950,7 @@
       activeBtn.classList.add('border-gold', 'bg-gold', 'text-black', 'font-semibold');
     }
 
-    // Gestión de Múltiples Fotos
+    // Gestión de Múltiples Fotos (Optimizado a 600px y calidad 0.65 para datos móviles)
     function compressFileToBase64(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -957,7 +958,7 @@
           const img = new Image();
           img.onload = function() {
             const canvas = document.createElement('canvas');
-            const maxSize = 850;
+            const maxSize = 600;
             let width = img.width;
             let height = img.height;
             if (width > maxSize || height > maxSize) {
@@ -973,7 +974,7 @@
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.8));
+            resolve(canvas.toDataURL('image/jpeg', 0.65));
           };
           img.src = e.target.result;
         };
@@ -1029,7 +1030,7 @@
       countEl.textContent = `${uploadedGalleryImages.length} ${uploadedGalleryImages.length === 1 ? 'foto cargada (portada)' : 'fotos cargadas (la 1ra es la portada)'}`;
       list.innerHTML = uploadedGalleryImages.map((src, idx) => `
         <div class="relative w-16 h-16 rounded border ${idx === 0 ? 'border-gold' : 'border-white/20'} overflow-hidden bg-black group">
-          <img src="${src}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+          <img src="${src}" alt="Foto ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
           <span class="absolute bottom-0 left-0 bg-black/80 text-[9px] text-gold px-1">${idx === 0 ? 'Portada' : idx + 1}</span>
           <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-0.5 right-0.5 bg-black/85 text-white hover:text-red-400 text-[10px] w-4 h-4 rounded-full flex items-center justify-center">✕</button>
         </div>
@@ -1150,7 +1151,7 @@
         return `
           <div class="flex items-center justify-between gap-3 bg-black border border-white/10 p-3 rounded">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${imgs[0] || ''}" alt="${p.name}" class="w-12 h-12 object-cover rounded border border-white/10 shrink-0" />
+              <img src="${imgs[0] || ''}" alt="${p.name}" loading="lazy" decoding="async" class="w-12 h-12 object-cover rounded border border-white/10 shrink-0" />
               <div class="min-w-0">
                 <p class="text-xs font-medium text-white truncate">${p.name}</p>
                 <p class="text-[11px] text-gold">$${Number(p.price).toLocaleString('es-MX')} MXN · Stock: ${p.stock} · ${imgs.length} ${imgs.length === 1 ? 'foto' : 'fotos'}</p>
@@ -1244,7 +1245,7 @@
         nextBtn.classList.remove('hidden');
         thumbs.innerHTML = images.map((src, i) => `
           <button type="button" onclick="selectModalGalleryIndex(${i})" class="w-14 h-14 rounded overflow-hidden border shrink-0 ${i === index ? 'border-gold' : 'border-white/15 opacity-60 hover:opacity-100'} transition">
-            <img src="${src}" alt="Ángulo ${i + 1}" class="w-full h-full object-cover" />
+            <img src="${src}" alt="Ángulo ${i + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
           </button>
         `).join('');
       } else {
@@ -1278,7 +1279,7 @@
           <article class="bg-[#070707] border border-white/10 hover:border-gold rounded-lg overflow-hidden flex flex-col justify-between transition group">
             <div>
               <div onclick="openProductGalleryModal('${p.id}')" class="relative aspect-square bg-black overflow-hidden cursor-pointer">
-                <img id="card-img-${p.id}" src="${imgs[currentIdx] || ''}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img id="card-img-${p.id}" src="${imgs[currentIdx] || ''}" alt="${p.name}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <span class="absolute top-3 right-3 bg-black/85 border border-white/15 text-[10px] text-neutral-300 px-2.5 py-1 rounded">
                   ${p.stock > 0 ? `Disponibles: ${p.stock}` : 'Agotado'}
                 </span>
@@ -1412,7 +1413,7 @@
       container.innerHTML = cart.map(item => `
         <div class="py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded border border-white/10" />
+            <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" class="w-12 h-12 object-cover rounded border border-white/10" />
             <div class="min-w-0">
               <p class="text-xs font-medium text-white truncate">${item.name}</p>
               <p class="text-[11px] text-gold">$${Number(item.price).toLocaleString('es-MX')} MXN</p>
