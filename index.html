@@ -1078,7 +1078,10 @@
         if (db) {
           const existing = products.find(p => p.id === productPayload.id);
           if (existing && existing.createdAt) productPayload.createdAt = existing.createdAt;
-          await db.ref(`products/${productPayload.id}`).set(productPayload);
+          await Promise.race([
+            db.ref(`products/${productPayload.id}`).set(productPayload),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('Tiempo de espera agotado. Intenta con menos fotos o revisa tu conexión.')), 15000))
+          ]);
         } else {
           if (editId) {
             const idx = products.findIndex(p => p.id === editId);
@@ -1091,6 +1094,8 @@
           renderOwnerProducts();
         }
         resetProductForm();
+      } catch (err) {
+        alert('No se pudo publicar la gorra: ' + (err.message || 'Error de conexión con Firebase.'));
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = 'Publicar Producto';
